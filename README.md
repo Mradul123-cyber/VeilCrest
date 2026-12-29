@@ -6,7 +6,11 @@ A turn-based tactical strategy game with creature abilities, formations, traps, 
 
 Built with TypeScript, React, Vinext and Cloudflare D1.
 
-## Run locally
+## First local run
 
+```sh
 npm ci
-npm run dev
+npm run build
+npm run db:init
+npm start
+```
