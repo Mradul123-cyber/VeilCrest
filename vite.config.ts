@@ -1,11 +1,8 @@
 import vinext from "vinext";
 import { defineConfig } from "vite";
-import hostingConfig from "./.openai/hosting.json";
 import { readExecutionProfile } from "./scripts/execution-profile.mjs";
 import { configureToolEnvironment } from "./scripts/tool-environment.mjs";
-import { sites } from "./scripts/vite/sites-vite-plugin";
 
-const { d1, r2 } = hostingConfig;
 const managedLinux = readExecutionProfile() === "managed-linux";
 
 export default defineConfig(async () => {
@@ -22,22 +19,17 @@ export default defineConfig(async () => {
     },
     plugins: [
       vinext(),
-      sites({ mockAuth: !managedLinux }),
       cloudflare({
         viteEnvironment: { name: "rsc", childEnvironments: ["ssr"] },
         inspectorPort: false,
         config: {
           main: "./worker/index.ts",
           compatibility_flags: ["nodejs_compat"],
-          d1_databases: d1 ? [{
-            binding: d1,
-            database_name: "site-creator-d1",
+          d1_databases: [{
+            binding: "DB",
+            database_name: "veilcrest",
             database_id: "00000000-0000-4000-8000-000000000000",
-          }] : [],
-          r2_buckets: r2 ? [{
-            binding: r2,
-            bucket_name: "site-creator-r2",
-          }] : [],
+          }],
         },
       }),
     ],
